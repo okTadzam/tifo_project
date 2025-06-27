@@ -22,12 +22,13 @@ int main(int argc, char *argv[])
         // rgb24 = square_tones->get_tone(rgb24->sx, rgb24->sy);
 
         Mat image = cv::imread(argv[1], IMREAD_GRAYSCALE);
-        // std::cout << "nb rows : " << image.rows << "\n" << "nb cols : " << image.cols << "\n";
-        std::cout << image.data[0] << "\n";
+        image = posterization(&image);
+        std::vector<Mat> tones = separate_tones(&image);
+
+        Square *square_tones = new Square(8, 1);
+        image = square_tones->get_pattern(&image);
+
         imwrite("output.png", image);
-
-
-
 
         // tifo::save_image(*rgb24, "output.tga");
     }

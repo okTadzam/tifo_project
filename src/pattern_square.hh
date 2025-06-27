@@ -3,6 +3,9 @@
 #include "image.hh"
 
 #include <vector>
+#include <opencv4/opencv2/opencv.hpp>
+
+using namespace cv;
 
 class Square
 {
@@ -19,6 +22,7 @@ public:
     void set_space(int space);
 
     tifo::rgb24_image *get_tone(int width, int height);
+    Mat get_pattern(Mat* rbg_image);
 
 private:
     std::vector<int> get_tones();

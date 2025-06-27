@@ -13,6 +13,7 @@ cmake --build build
 # feh output.tga
 
 #./build/main ../images/ado/Ado_penlights.jpg
-./build/main ../images/ado/Ado.jpg
+#./build/main ../images/ado/Ado.jpg
+./build/main ../images/conv/setup_gt4.jpg;
 
 feh output.*

@@ -74,3 +74,26 @@ tifo::rgb24_image *Square::get_tone(int width, int height)
 
 
 }
+
+Mat Square::get_pattern(Mat* rgb_image)
+{
+    Mat halftone = Mat::zeros(rgb_image->size(), rgb_image->type());
+
+    std::vector<int> pattern = get_tones();
+    int tones_length = space_ + density_;
+
+    for (int y = 0; y < rgb_image->rows; y++)
+    {
+        for (int x = 0; x < rgb_image->cols; x++)
+        {
+            int pattern_x = x % tones_length;
+            int pattern_y = y % tones_length;
+            pattern_x = pattern_x;
+            pattern_y = pattern_y;
+
+            halftone.data[rgb_image->cols * y + x] = pattern[tones_length * pattern_y + pattern_x];
+        }
+    }
+
+    return halftone;
+}
