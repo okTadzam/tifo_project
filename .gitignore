@@ -1,3 +1,4 @@
 *.tga
 *.idea
+output.*
 build

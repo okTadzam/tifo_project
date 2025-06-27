@@ -26,19 +26,54 @@ tifo::rgb24_image *get_gray_rgb(tifo::rgb24_image* rgb24_image)
 
 tifo::rgb24_image *posterization(tifo::rgb24_image* rgb24_image)
 {
-    std::vector<double> values = {255.f * 0.25, 255.f * 0.55, 255.f * 0.85};
+    std::vector<int> values = {255, 179, 128, 45, 0};
+
     tifo::rgb24_image *posterized = new tifo::rgb24_image(rgb24_image->sx, rgb24_image->sy);
 
     for (int i = 0; i < rgb24_image->length; ++i) {
-        if (rgb24_image->pixels[i] > values[2])
-            posterized->pixels[i]=255;
+        //if (rgb24_image->pixels[i] > values[2])
+        //    posterized->pixels[i]=255;
+        //else if (rgb24_image->pixels[i] > values[1])
+        //    posterized->pixels[i] = 255.0 * 0.80;
+        //else if (rgb24_image->pixels[i] > values[0])
+        //    posterized->pixels[i] = 255.0 * 0.4;
+        //else
+        //    posterized->pixels[i] = 255.0 * 0.00;
+        if (rgb24_image->pixels[i] > 255.f * 0.90)
+            posterized->pixels[i] = values[0];
         else if (rgb24_image->pixels[i] > values[1])
-            posterized->pixels[i] = 255 * 0.80;
-        else if (rgb24_image->pixels[i] > values[0])
-            posterized->pixels[i] = 255 * 0.50;
+            posterized->pixels[i] = values[1];
+        else if (rgb24_image->pixels[i] > values[2])
+            posterized->pixels[i] = values[2];
+        else if (rgb24_image->pixels[i] > values[3])
+            posterized->pixels[i] = values[3];
         else
-            posterized->pixels[i] = 255 * 0.30;
+            posterized->pixels[i] = values[4];
     }
 
     return posterized;
+}
+
+std::vector<tifo::rgb24_image*> separate_tones(tifo::rgb24_image* rgb24_image)
+{
+    std::vector<tifo::rgb24_image*> tones = {};
+    //std::vector<double> values = {255.0 * 0.80, 255.0 * 0.4, 0.0};
+    std::vector<double> values = {179, 128, 45};
+
+    tifo::rgb24_image *half_tone;
+    for (double value : values)
+    {
+        half_tone = new tifo::rgb24_image(rgb24_image->sx, rgb24_image->sy);
+        for(int i = 0; i < rgb24_image->length; i++)
+        {
+            if (rgb24_image->pixels[i] == value)
+                half_tone->pixels[i] = value;
+            else
+                half_tone->pixels[i] = 255;
+
+        }
+        tones.push_back(half_tone);
+    }
+
+    return tones;
 }

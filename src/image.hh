@@ -95,7 +95,6 @@ class rgb24_image {
              * Not part of the original class
              * Pass the image from colours to grays
              */
-            void rgb_to_gray();
 
     public:
             /**Width of the image in pixels.*/

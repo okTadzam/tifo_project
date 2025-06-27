@@ -51,13 +51,4 @@ RGB8& rgb24_image::get_buffer() {
     return pixels;
 }
 
-void rgb24_image::rgb_to_gray() {
-    for (int i = 0; i < length; i += 3)
-    {
-        pixels[i] = pixels[i] * 0.114 + pixels[i+1] * 0.587 + pixels[i+2] * 0.299;
-        pixels[i + 1] = pixels[i] * 0.114 + pixels[i+1] * 0.587 + pixels[i+2] * 0.299;
-        pixels[i + 2] = pixels[i] * 0.114 + pixels[i+1] * 0.587 + pixels[i+2] * 0.299;
-    }
-}
-
 }
