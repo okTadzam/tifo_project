@@ -1,9 +1,11 @@
+#include "src/filter_canny_from_opencv_doc.hh"
+#include "src/filter_sobel_from_open_cv_doc.hh"
 #include  "src/image_io.hh"
 #include "src/modify_image.hh"
 #include "src/pattern_square.hh"
 
-#include <opencv4/opencv2/opencv.hpp>
 #include <iostream>
+#include <opencv4/opencv2/opencv.hpp>
 
 using namespace cv;
 
@@ -25,8 +27,12 @@ int main(int argc, char *argv[])
         image = posterization(&image);
         std::vector<Mat> tones = separate_tones(&image);
 
-        Square *square_tones = new Square(8, 1);
-        image = square_tones->get_pattern(&image);
+        //Square *square_tones = new Square(8, 1);
+        //image = square_tones->get_pattern(&image);
+
+        // image = apply_sobel_filter_doc(&image);
+        image = apply_canny_filter_doc(&image);
+
 
         imwrite("output.png", image);
 
