@@ -1,4 +1,5 @@
 #include "src/filter_canny_from_opencv_doc.hh"
+#include "src/filter_laplace_from_opencv_doc.hh"
 #include "src/filter_sobel_from_open_cv_doc.hh"
 #include  "src/image_io.hh"
 #include "src/modify_image.hh"
@@ -24,14 +25,18 @@ int main(int argc, char *argv[])
         // rgb24 = square_tones->get_tone(rgb24->sx, rgb24->sy);
 
         Mat image = cv::imread(argv[1], IMREAD_GRAYSCALE);
-        image = posterization(&image);
+        // image = posterization(&image);
         std::vector<Mat> tones = separate_tones(&image);
 
         //Square *square_tones = new Square(8, 1);
         //image = square_tones->get_pattern(&image);
 
-        // image = apply_sobel_filter_doc(&image);
-        image = apply_canny_filter_doc(&image);
+        //image = apply_sobel_filter_doc(&image);
+        //image = apply_canny_filter_doc(&image);
+        //image = apply_laplace_filter_doc(&image);
+        //image = invert(&image);
+
+        image = add_lines(&image);
 
 
         imwrite("output.png", image);

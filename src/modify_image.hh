@@ -16,3 +16,7 @@ std::vector<tifo::rgb24_image*> separate_tones(tifo::rgb24_image* rgb24_image);
 Mat posterization(Mat* rgb_image);
 
 std::vector<Mat> separate_tones(Mat* rgb_image);
+
+Mat invert(Mat* src_image);
+
+Mat add_lines(Mat* src_image);

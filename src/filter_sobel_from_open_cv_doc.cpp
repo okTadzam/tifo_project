@@ -15,11 +15,11 @@ Mat apply_sobel_filter_doc(Mat* src_image)
 
     // Apply gaussian blur
     Mat src_clone = src_image->clone();
-    //GaussianBlur(*src_image, src_clone, Size(9, 9), 0, 0, BORDER_DEFAULT);
+    GaussianBlur(*src_image, src_clone, Size(3, 3), 0, 0, BORDER_DEFAULT);
 
 
-    Sobel(src_clone, grad_x, src_image->type(), 1, 1, 3, 2, 0, BORDER_DEFAULT);
-    Sobel(src_clone, grad_y, src_image->type(), 1, 1, 3, 2, 0, BORDER_DEFAULT);
+    Sobel(src_clone, grad_x, src_image->type(), 1, 0, 3, 1, 0, BORDER_DEFAULT);
+    Sobel(src_clone, grad_y, src_image->type(), 1, 0, 3, 1, 0, BORDER_DEFAULT);
 
     // Converting back to CV_8U
     convertScaleAbs(grad_x, abs_grad_x);

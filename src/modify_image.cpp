@@ -1,3 +1,5 @@
+#include "filter_canny_from_opencv_doc.hh"
+#include "filter_laplace_from_opencv_doc.hh"
 #include "modify_image.hh"
 
 #include <vector>
@@ -117,4 +119,46 @@ std::vector<Mat> separate_tones(Mat* rgb_image)
     }
 
     return tones;
+}
+
+Mat invert(Mat* src_image)
+{
+    Mat reversed = src_image->clone();
+    int length = src_image->rows * src_image->cols * src_image->channels();
+
+    for (int i = 0; i < length; i++)
+    {
+        if (reversed.data[i] == 0)
+            reversed.data[i] = 255;
+        else
+            reversed.data[i] = 0;
+    }
+
+    return reversed;
+}
+
+Mat add_lines(Mat* src_image)
+{
+    Mat res = Mat::zeros(src_image->size(), src_image->type());
+
+    Mat lines_laplace = apply_laplace_filter_doc(src_image);
+    Mat lines_canny = apply_canny_filter_doc(src_image);
+    Mat posterized = posterization(src_image);
+
+    int length = src_image->rows * src_image->cols * src_image->channels();
+    int val1;
+    int val2;
+    for (int i = 0; i < length; i++)
+    {
+        val1 = posterized.data[i] - lines_laplace.data[i];
+        val2 = posterized.data[i] - lines_canny.data[i];
+        if (val1 <= 0)
+            res.data[i] = 0;
+        else if (val2 <= 0)
+            res.data[i] = 0;
+        else
+            res.data[i] = posterized.data[i];
+    }
+
+    return res;
 }

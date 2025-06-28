@@ -9,7 +9,7 @@ Mat apply_canny_filter_doc(Mat* src_image)
 
     blur(src_clone, detected_edges, Size(3, 3));
 
-    Canny(detected_edges, detected_edges, 100, 100*3, 3);
+    Canny(detected_edges, detected_edges, 75, 75*3, 3);
 
     dst = Scalar::all(0);
 
