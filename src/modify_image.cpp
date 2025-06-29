@@ -1,8 +1,11 @@
 #include "filter_canny_from_opencv_doc.hh"
 #include "filter_laplace_from_opencv_doc.hh"
 #include "modify_image.hh"
+#include "opening.hh"
+#include "pattern_square.hh"
 
 #include <vector>
+#include <iostream>
 
 tifo::rgb24_image *get_gray_rgb(tifo::rgb24_image* rgb24_image)
 {
@@ -105,13 +108,14 @@ std::vector<Mat> separate_tones(Mat* rgb_image)
     int length = rgb_image->rows * rgb_image->cols * rgb_image->channels();
 
     Mat haltfone;
-    for (unsigned char value : values)
+    for (size_t j = 0; j < values.size(); j++)
     {
-        haltfone = Mat::ones(rgb_image->size(), rgb_image->type());
+        haltfone = Mat::zeros(rgb_image->size(), rgb_image->type());
         for (int i = 0; i < length; i++)
         {
-            if (rgb_image->data[i] == value)
-                haltfone.data[i] = value;
+            if (rgb_image->data[i] == values[j]) {
+                haltfone.data[i] = values[j];
+            }
             else
                 haltfone.data[i] = 255;
         }
@@ -137,27 +141,97 @@ Mat invert(Mat* src_image)
     return reversed;
 }
 
+Mat make_it_pop(Mat* src_image)
+{
+    Mat res = Mat::zeros(src_image->size(), src_image->type());
+    int length = src_image->rows * src_image->cols * src_image->channels();
+
+    for (int i = 0; i < length; i++)
+    {
+        if (src_image->data[i] < 20)
+            res.data[i] = 255;
+        else
+            res.data[i] = 0;
+    }
+
+    return res;
+}
+
 Mat add_lines(Mat* src_image)
 {
     Mat res = Mat::zeros(src_image->size(), src_image->type());
 
-    Mat lines_laplace = apply_laplace_filter_doc(src_image);
-    Mat lines_canny = apply_canny_filter_doc(src_image);
     Mat posterized = posterization(src_image);
 
+    Mat lines_canny = apply_canny_filter_doc(&posterized);
+    Mat lines_laplace = apply_laplace_filter_doc(&lines_canny);
+    lines_laplace = make_it_pop(&lines_laplace);
+    lines_laplace = opening(&lines_laplace, 1);
+    lines_laplace = closure(&lines_laplace, 1);
+
     int length = src_image->rows * src_image->cols * src_image->channels();
-    int val1;
-    int val2;
     for (int i = 0; i < length; i++)
     {
-        val1 = posterized.data[i] - lines_laplace.data[i];
-        val2 = posterized.data[i] - lines_canny.data[i];
-        if (val1 <= 0)
-            res.data[i] = 0;
-        else if (val2 <= 0)
+        if (lines_laplace.data[i] == 0)
             res.data[i] = 0;
         else
             res.data[i] = posterized.data[i];
+    }
+
+    return res;
+}
+
+Mat add_images(Mat src_image, Mat image2)
+{
+    int length = src_image.rows * src_image.cols * src_image.channels();
+    for (int i = 0; i < length; i++)
+    {
+        src_image.data[i] += image2.data[i];
+    }
+
+    return src_image;
+}
+
+Mat apply_pattern(Mat src, Mat dst, Mat pattern, int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        if (src.data[i] != 255)
+            dst.data[i] = pattern.data[i];
+    }
+
+    return dst;
+}
+
+std::vector<Mat> make_patterns(std::vector<Mat> tones)
+{
+    std::vector<Mat> patterns = {};
+    patterns.push_back(tones[0]);
+
+    Square pattern_gen = Square(5, 2);
+    patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+
+    pattern_gen.set_space(1);
+    patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+
+    pattern_gen.set_density(8);
+    patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+
+    patterns.push_back(tones[4]);
+
+    return patterns;
+}
+
+Mat make_halftone_image(std::vector<Mat> tones)
+{
+    Mat res = Mat::zeros(tones[0].size(), tones[0].type());
+    int length = tones[0].rows * tones[0].cols * tones[0].channels();
+
+    std::vector<Mat> patterns = make_patterns(tones);
+
+    for (size_t i = 0; i < tones.size(); i++)
+    {
+        res = apply_pattern(tones[i], res, patterns[i], length);
     }
 
     return res;

@@ -3,6 +3,7 @@
 #include "src/filter_sobel_from_open_cv_doc.hh"
 #include  "src/image_io.hh"
 #include "src/modify_image.hh"
+#include "src/opening.hh"
 #include "src/pattern_square.hh"
 
 #include <iostream>
@@ -25,18 +26,38 @@ int main(int argc, char *argv[])
         // rgb24 = square_tones->get_tone(rgb24->sx, rgb24->sy);
 
         Mat image = cv::imread(argv[1], IMREAD_GRAYSCALE);
-        // image = posterization(&image);
+        image = posterization(&image);
         std::vector<Mat> tones = separate_tones(&image);
+        //image = tones[3];
 
-        //Square *square_tones = new Square(8, 1);
+        //image = make_halftone_image(tones);
+
+        Square *square_tones = new Square(5, 2);
         //image = square_tones->get_pattern(&image);
 
-        //image = apply_sobel_filter_doc(&image);
+        int length = tones[0].rows * tones[0].cols * tones[0].channels();
+        image = apply_pattern(tones[2], image, square_tones->get_pattern(&image), length);
         //image = apply_canny_filter_doc(&image);
         //image = apply_laplace_filter_doc(&image);
+        //image = make_it_pop(&image);
+        //image = opening(&image, 1);
+        //image = closure(&image, 1);
+        //image = invert(&image);
+        //image = erosion(&image, 1);
         //image = invert(&image);
 
-        image = add_lines(&image);
+        //image = add_lines(&image);
+
+
+        //image = erosion(&image, 2);
+        //image = dilation(&image, 2);
+        //image = apply_canny_filter_doc(&image);
+
+        //image = add_lines(&image);
+        //image = closure(&image, 1);
+        //image = opening(&image, 1);
+
+        //image = make_halftone_image(tones);
 
 
         imwrite("output.png", image);
