@@ -28,15 +28,29 @@ int main(int argc, char *argv[])
         Mat image = cv::imread(argv[1], IMREAD_GRAYSCALE);
         image = posterization(&image);
         std::vector<Mat> tones = separate_tones(&image);
-        //image = tones[3];
+        //image = tones[2];
+        std::cout << tones.size() << "\n";
 
         //image = make_halftone_image(tones);
 
-        Square *square_tones = new Square(5, 2);
-        //image = square_tones->get_pattern(&image);
+        //Square *square_tones = new Square(5, 2);
+        ////image = square_tones->get_pattern(&image);
+        //Mat pattern = square_tones->get_pattern(&image);
 
-        int length = tones[0].rows * tones[0].cols * tones[0].channels();
-        image = apply_pattern(tones[2], image, square_tones->get_pattern(&image), length);
+        //int length = tones[0].rows * tones[0].cols * tones[0].channels();
+        //Mat image2 = Mat::zeros(image.size(), image.type());
+        //for (int i = 0; i < length; i++)
+        //{
+        //    if (tones[0].data[i] != 255)
+        //    {
+        //        //std::cout << (tones[3].data[i]) << " ";
+        //        image2.data[i] = pattern.data[i];
+        //    }
+        //    else
+        //        image2.data[i] = 255;
+        //}
+
+        //image = apply_pattern(tones[2], image, square_tones->get_pattern(&image), length);
         //image = apply_canny_filter_doc(&image);
         //image = apply_laplace_filter_doc(&image);
         //image = make_it_pop(&image);
@@ -57,7 +71,7 @@ int main(int argc, char *argv[])
         //image = closure(&image, 1);
         //image = opening(&image, 1);
 
-        //image = make_halftone_image(tones);
+        image = make_halftone_image(tones);
 
 
         imwrite("output.png", image);

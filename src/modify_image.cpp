@@ -101,25 +101,28 @@ Mat posterization(Mat* rgb_image)
     return posterized;
 }
 
+Mat extract_tone(Mat src, int value, int length)
+{
+    Mat haltfone = Mat::zeros(src.size(), src.type());;
+    for (int i = 0; i < length; i++)
+    {
+        if (src.data[i] == value)
+            haltfone.data[i] = value;
+        else
+            haltfone.data[i] = 255;
+    }
+    return haltfone;
+}
+
 std::vector<Mat> separate_tones(Mat* rgb_image)
 {
     std::vector<Mat> tones = {};
-    std::vector<unsigned char> values = {255, 179, 128, 45, 0};
+    std::vector<int> values = {255, 179, 128, 45, 0};
     int length = rgb_image->rows * rgb_image->cols * rgb_image->channels();
 
-    Mat haltfone;
     for (size_t j = 0; j < values.size(); j++)
     {
-        haltfone = Mat::zeros(rgb_image->size(), rgb_image->type());
-        for (int i = 0; i < length; i++)
-        {
-            if (rgb_image->data[i] == values[j]) {
-                haltfone.data[i] = values[j];
-            }
-            else
-                haltfone.data[i] = 255;
-        }
-        tones.push_back(haltfone);
+        tones.push_back(extract_tone(*rgb_image, values[j], length));
     }
 
     return tones;
@@ -192,11 +195,11 @@ Mat add_images(Mat src_image, Mat image2)
     return src_image;
 }
 
-Mat apply_pattern(Mat src, Mat dst, Mat pattern, int length)
+Mat apply_pattern(Mat tone, Mat pattern, Mat dst, int length)
 {
     for (int i = 0; i < length; i++)
     {
-        if (src.data[i] != 255)
+        if (tone.data[i] != 255)
             dst.data[i] = pattern.data[i];
     }
 
@@ -208,7 +211,7 @@ std::vector<Mat> make_patterns(std::vector<Mat> tones)
     std::vector<Mat> patterns = {};
     patterns.push_back(tones[0]);
 
-    Square pattern_gen = Square(5, 2);
+    Square pattern_gen = Square(3, 2);
     patterns.push_back(pattern_gen.get_pattern(&tones[0]));
 
     pattern_gen.set_space(1);
@@ -222,16 +225,35 @@ std::vector<Mat> make_patterns(std::vector<Mat> tones)
     return patterns;
 }
 
+Mat make_white(Mat src, int length)
+{
+    Mat res = Mat::zeros(src.size(), src.type());
+    for (int i= 0; i < length; i++)
+        res.data[i] = 255;
+
+    return res;
+}
+
+Mat add_pattern_to_image(Mat dst, Mat tone, Mat pattern, int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        if (tone.data[i] != 255)
+            dst.data[i] = pattern.data[i];
+    }
+    return dst;
+}
+
 Mat make_halftone_image(std::vector<Mat> tones)
 {
-    Mat res = Mat::zeros(tones[0].size(), tones[0].type());
     int length = tones[0].rows * tones[0].cols * tones[0].channels();
+    Mat res = make_white(tones[0], length);
 
     std::vector<Mat> patterns = make_patterns(tones);
 
     for (size_t i = 0; i < tones.size(); i++)
     {
-        res = apply_pattern(tones[i], res, patterns[i], length);
+        res = add_pattern_to_image(res, tones[i], patterns[i], length);
     }
 
     return res;
