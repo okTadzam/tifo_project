@@ -141,6 +141,33 @@ Mat invert(Mat* src_image)
     return reversed;
 }
 
+//bool check_neighbours(Mat src, int ind, int length)
+//{
+//    int counter = 0;
+//    std::vector<int> neighbours = {ind-1, ind+1};
+//    //std::vector<int> neighbours = {};
+//    if (ind > src.cols)
+//    {
+//        neighbours.push_back(ind-src.cols-1);
+//        neighbours.push_back(ind-src.cols);
+//        neighbours.push_back(ind-src.cols+1);
+//    }
+//    if (ind < length - src.cols)
+//    {
+//        neighbours.push_back(ind+src.cols-1);
+//        neighbours.push_back(ind+src.cols);
+//        neighbours.push_back(ind+src.cols+1);
+//    }
+//
+//    for (int neighbour : neighbours)
+//    {
+//        if (src.data[neighbour] == 0)
+//            counter += 1;
+//    }
+//
+//    return counter > 6;
+//}
+
 Mat make_it_pop(Mat* src_image)
 {
     Mat res = Mat::zeros(src_image->size(), src_image->type());
@@ -148,7 +175,7 @@ Mat make_it_pop(Mat* src_image)
 
     for (int i = 0; i < length; i++)
     {
-        if (src_image->data[i] < 20)
+        if (src_image->data[i] == 0)
             res.data[i] = 255;
         else
             res.data[i] = 0;
