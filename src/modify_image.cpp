@@ -135,10 +135,7 @@ Mat invert(Mat* src_image)
 
     for (int i = 0; i < length; i++)
     {
-        if (reversed.data[i] == 0)
-            reversed.data[i] = 255;
-        else
-            reversed.data[i] = 0;
+        reversed.data[i] = 255 - reversed.data[i];
     }
 
     return reversed;
@@ -162,26 +159,48 @@ Mat make_it_pop(Mat* src_image)
 
 Mat add_lines(Mat* src_image)
 {
-    Mat res = Mat::zeros(src_image->size(), src_image->type());
-
     Mat posterized = posterization(src_image);
+    std::vector<Mat> tones = separate_tones(src_image);
+    Mat res = make_halftone_image(tones);
 
-    Mat lines_canny = apply_canny_filter_doc(&posterized);
-    Mat lines_laplace = apply_laplace_filter_doc(&lines_canny);
-    lines_laplace = make_it_pop(&lines_laplace);
-    lines_laplace = opening(&lines_laplace, 1);
-    lines_laplace = closure(&lines_laplace, 1);
+    Mat canny = apply_canny_filter_doc(&posterized);
+    Mat laplace = apply_laplace_filter_doc(&canny);
+    //laplace = canny;
+    laplace = closure(&laplace, 1);
+    laplace = opening(&laplace, 1);
+    laplace = erosion(&laplace, 1);
+    laplace = make_it_pop(&laplace);
 
     int length = src_image->rows * src_image->cols * src_image->channels();
     for (int i = 0; i < length; i++)
     {
-        if (lines_laplace.data[i] == 0)
+        if (laplace.data[i] == 0)
             res.data[i] = 0;
-        else
-            res.data[i] = posterized.data[i];
     }
 
+
     return res;
+
+    //Mat res = Mat::zeros(src_image->size(), src_image->type());
+
+    //Mat posterized = posterization(src_image);
+
+    //Mat lines_canny = apply_canny_filter_doc(&posterized);
+    //Mat lines_laplace = apply_laplace_filter_doc(&lines_canny);
+    //lines_laplace = make_it_pop(&lines_laplace);
+    //lines_laplace = opening(&lines_laplace, 1);
+    //lines_laplace = closure(&lines_laplace, 1);
+
+    //int length = src_image->rows * src_image->cols * src_image->channels();
+    //for (int i = 0; i < length; i++)
+    //{
+    //    if (lines_laplace.data[i] == 0)
+    //        res.data[i] = 0;
+    //    else
+    //        res.data[i] = posterized.data[i];
+    //}
+
+    //return res;
 }
 
 Mat add_images(Mat src_image, Mat image2)
@@ -277,6 +296,7 @@ Mat make_halftone_image(std::vector<Mat> tones)
 {
     int length = tones[0].rows * tones[0].cols * tones[0].channels();
     Mat res = make_white(tones[0], length);
+    //Mat res = Mat::zeros(tones[0].size(), tones[0].type());
 
     std::vector<Mat> patterns = make_patterns_inverted(tones);
 

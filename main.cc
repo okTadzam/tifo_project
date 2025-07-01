@@ -71,7 +71,8 @@ int main(int argc, char *argv[])
         //image = closure(&image, 1);
         //image = opening(&image, 1);
 
-        image = make_halftone_image(tones);
+        //image = make_halftone_image(tones);
+        image = add_lines(&image);
 
 
         imwrite("output.png", image);
