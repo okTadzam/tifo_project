@@ -225,6 +225,25 @@ std::vector<Mat> make_patterns(std::vector<Mat> tones)
     return patterns;
 }
 
+std::vector<Mat> make_patterns_inverted(std::vector<Mat> tones)
+{
+    std::vector<Mat> patterns = {};
+    patterns.push_back(tones[0]);
+
+    Square pattern_gen = Square(8, 1);
+    patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+
+    pattern_gen.set_density(3);
+    patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+
+    pattern_gen.set_space(2);
+    patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+
+    patterns.push_back(tones[4]);
+
+    return patterns;
+}
+
 Mat make_white(Mat src, int length)
 {
     Mat res = Mat::zeros(src.size(), src.type());
@@ -244,12 +263,22 @@ Mat add_pattern_to_image(Mat dst, Mat tone, Mat pattern, int length)
     return dst;
 }
 
+Mat add_pattern_to_image_inverted(Mat dst, Mat tone, Mat pattern, int length)
+{
+    for (int i = 0; i < length; i++)
+    {
+        if (tone.data[i] != 0)
+            dst.data[i] = pattern.data[i];
+    }
+    return dst;
+}
+
 Mat make_halftone_image(std::vector<Mat> tones)
 {
     int length = tones[0].rows * tones[0].cols * tones[0].channels();
     Mat res = make_white(tones[0], length);
 
-    std::vector<Mat> patterns = make_patterns(tones);
+    std::vector<Mat> patterns = make_patterns_inverted(tones);
 
     for (size_t i = 0; i < tones.size(); i++)
     {

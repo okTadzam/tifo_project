@@ -23,9 +23,11 @@ public:
 
     tifo::rgb24_image *get_tone(int width, int height);
     Mat get_pattern(Mat* rbg_image);
+    Mat get_pattern_inverted(Mat* rbg_image);
 
 private:
     std::vector<int> get_tones();
+    std::vector<int> get_tones_inverted();
 
     int density_;
     int space_;
