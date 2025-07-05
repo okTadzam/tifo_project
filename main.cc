@@ -4,10 +4,12 @@
 #include  "src/image_io.hh"
 #include "src/modify_image.hh"
 #include "src/opening.hh"
+#include "src/pattern_circle.hh"
 #include "src/pattern_square.hh"
 
 #include <iostream>
 #include <opencv4/opencv2/opencv.hpp>
+#include <opencv4/opencv2/highgui.hpp>
 
 using namespace cv;
 
@@ -26,10 +28,10 @@ int main(int argc, char *argv[])
         // rgb24 = square_tones->get_tone(rgb24->sx, rgb24->sy);
 
         Mat image = cv::imread(argv[1], IMREAD_GRAYSCALE);
-        image = posterization(&image);
-        std::vector<Mat> tones = separate_tones(&image);
-        //image = tones[2];
-        std::cout << tones.size() << "\n";
+        //Image = posterization(&image);
+        //Std::vector<Mat> tones = separate_tones(&image);
+        ////image = tones[2];
+        //Std::cout << tones.size() << "\n";
 
         //image = make_halftone_image(tones);
 
@@ -72,9 +74,30 @@ int main(int argc, char *argv[])
         //image = opening(&image, 1);
 
         //image = make_halftone_image(tones);
+        Circle circle = Circle(3, 1);
+        int length = circle.space_*2 + circle.ray_*2;
+        std::vector<int> circle_pat = circle.get_tones();
+        std::cout << "{\n";
+        for (int y = 0; y < length; y++)
+        {
+            std::cout << "    ";
+            for (int x = 0; x < length; x++)
+            {
+                std::cout << circle_pat[x + y*length] << ", ";
+            }
+            std::cout << "\n";
+        }
+        std::cout << "}\n";
+
+
+
         image = add_lines(&image);
 
+        //imshow("Display window", image);
+        //int k = waitKey(0); // Wait for a keystroke in the window
 
+        //if (k == 's')
+        //    imwrite("output.png", image);
         imwrite("output.png", image);
 
         // tifo::save_image(*rgb24, "output.tga");

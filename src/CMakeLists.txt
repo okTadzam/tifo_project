@@ -4,4 +4,4 @@ project(TP1)
 
 set(BINARY_NAME main)
 
-target_sources(${BINARY_NAME} PUBLIC image.cpp image_io.cpp modify_image.cpp pattern_square.cpp filter_sobel_from_open_cv_doc.cpp filter_canny_from_opencv_doc.cpp filter_laplace_from_opencv_doc.cpp opening.cpp)
+target_sources(${BINARY_NAME} PUBLIC image.cpp image_io.cpp modify_image.cpp pattern_square.cpp filter_sobel_from_open_cv_doc.cpp filter_canny_from_opencv_doc.cpp filter_laplace_from_opencv_doc.cpp opening.cpp pattern_circle.cpp)

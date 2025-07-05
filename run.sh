@@ -14,8 +14,9 @@ cmake --build build
 
 #./build/main ../images/ado/Ado_penlights.jpg
 #./build/main ../images/ado/Ado.jpg
-./build/main ../images/conv/setup_gt4.jpg;
+#./build/main ../images/conv/setup_gt4.jpg;
 #./build/main ../images/conv/fake_qg.jpg
 #./build/main ../images/lena.png;
+./build/main ../images/plop.jpg
 
 feh output.*

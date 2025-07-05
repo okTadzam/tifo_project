@@ -86,7 +86,7 @@ Mat posterization(Mat* rgb_image)
 
     for (int i = 0; i < length; i++)
     {
-        if (rgb_image->data[i] > 255.f * 0.90)
+        if (rgb_image->data[i] > 255.f * 0.75)
             posterized.data[i] = values[0];
         else if (rgb_image->data[i] > values[1])
             posterized.data[i] = values[1];
@@ -182,52 +182,6 @@ Mat make_it_pop(Mat* src_image)
     }
 
     return res;
-}
-
-Mat add_lines(Mat* src_image)
-{
-    Mat posterized = posterization(src_image);
-    std::vector<Mat> tones = separate_tones(src_image);
-    Mat res = make_halftone_image(tones);
-
-    Mat canny = apply_canny_filter_doc(&posterized);
-    Mat laplace = apply_laplace_filter_doc(&canny);
-    //laplace = canny;
-    laplace = closure(&laplace, 1);
-    laplace = opening(&laplace, 1);
-    laplace = erosion(&laplace, 1);
-    laplace = make_it_pop(&laplace);
-
-    int length = src_image->rows * src_image->cols * src_image->channels();
-    for (int i = 0; i < length; i++)
-    {
-        if (laplace.data[i] == 0)
-            res.data[i] = 0;
-    }
-
-
-    return res;
-
-    //Mat res = Mat::zeros(src_image->size(), src_image->type());
-
-    //Mat posterized = posterization(src_image);
-
-    //Mat lines_canny = apply_canny_filter_doc(&posterized);
-    //Mat lines_laplace = apply_laplace_filter_doc(&lines_canny);
-    //lines_laplace = make_it_pop(&lines_laplace);
-    //lines_laplace = opening(&lines_laplace, 1);
-    //lines_laplace = closure(&lines_laplace, 1);
-
-    //int length = src_image->rows * src_image->cols * src_image->channels();
-    //for (int i = 0; i < length; i++)
-    //{
-    //    if (lines_laplace.data[i] == 0)
-    //        res.data[i] = 0;
-    //    else
-    //        res.data[i] = posterized.data[i];
-    //}
-
-    //return res;
 }
 
 Mat add_images(Mat src_image, Mat image2)
@@ -331,6 +285,32 @@ Mat make_halftone_image(std::vector<Mat> tones)
     {
         res = add_pattern_to_image(res, tones[i], patterns[i], length);
     }
+
+    return res;
+}
+Mat add_lines(Mat* src_image)
+{
+    Mat posterized = posterization(src_image);
+    std::vector<Mat> tones = separate_tones(&posterized);
+    Mat res = make_halftone_image(tones);
+
+    Mat canny = apply_canny_filter_doc(&posterized);
+    //Mat canny = posterized;
+    Mat laplace = apply_laplace_filter_doc(&canny);
+    //laplace = canny;
+    laplace = closure(&laplace, 1);
+    laplace = opening(&laplace, 1);
+    //laplace = erosion(&laplace, 1);
+    //laplace = make_it_pop(&laplace);
+    laplace = invert(&laplace);
+
+    int length = src_image->rows * src_image->cols * src_image->channels();
+    for (int i = 0; i < length; i++)
+    {
+        if (laplace.data[i] < 5)
+            res.data[i] = 0;
+    }
+
 
     return res;
 }
