@@ -6,6 +6,7 @@
 #include "src/opening.hh"
 #include "src/pattern_circle.hh"
 #include "src/pattern_square.hh"
+#include "src/pattern_line_vertical.hh"
 
 #include <iostream>
 #include <opencv4/opencv2/opencv.hpp>
@@ -74,26 +75,27 @@ int main(int argc, char *argv[])
         //image = opening(&image, 1);
 
         //image = make_halftone_image(tones);
-        Circle circle = Circle(5, 2);
-        std::vector<int> circle_pat = circle.get_tones();
 
-        int length = circle.ray_*2 + circle.space_ * 2;
-        std::cout << "{\n";
-        for (int y = 0; y < length; y++)
-        {
-            std::cout << "    ";
-            for (int x = 0; x < length; x++)
-            {
-                std::cout << circle_pat[x + y*length] << ", ";
-            }
-            std::cout << "\n";
-        }
-        std::cout << "}\n";
-
-
-
-        image = add_lines(&image);
+        //Circle circle = Circle(5, 2);
+        //std::vector<int> circle_pat = circle.get_tones();
+        //int length = circle.ray_*2 + circle.space_ * 2;
+        //std::cout << "{\n";
+        //for (int y = 0; y < length; y++)
+        //{
+        //    std::cout << "    ";
+        //    for (int x = 0; x < length; x++)
+        //    {
+        //        std::cout << circle_pat[x + y*length] << ", ";
+        //    }
+        //    std::cout << "\n";
+        //}
+        //std::cout << "}\n";
         //image = circle.get_pattern_inverted(&image);
+
+        VerticalLine verticalLine = VerticalLine(3, 5);
+        image = verticalLine.get_pattern(&image);
+
+        //image = add_lines(&image);
 
         //imshow("Display window", image);
         //int k = waitKey(0); // Wait for a keystroke in the window
