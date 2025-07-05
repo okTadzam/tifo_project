@@ -14,9 +14,11 @@ Mat Circle::get_pattern(Mat* src_image) const
         {
             int pattern_x = x % tones_length;
             int pattern_y = y % tones_length;
-            pattern_x = pattern_x;
-            pattern_y = pattern_y;
-
+            if (x%(2*tones_length) > x%tones_length)
+            {
+                pattern_y += tones_length/2;
+                pattern_y = pattern_y % tones_length;
+            }
             halftone.data[src_image->cols * y + x] = pattern[tones_length * pattern_y + pattern_x];
         }
     }
