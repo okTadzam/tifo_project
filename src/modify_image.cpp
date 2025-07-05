@@ -2,6 +2,7 @@
 #include "filter_laplace_from_opencv_doc.hh"
 #include "modify_image.hh"
 #include "opening.hh"
+#include "pattern_circle.hh"
 #include "pattern_square.hh"
 
 #include <vector>
@@ -141,32 +142,6 @@ Mat invert(Mat* src_image)
     return reversed;
 }
 
-//bool check_neighbours(Mat src, int ind, int length)
-//{
-//    int counter = 0;
-//    std::vector<int> neighbours = {ind-1, ind+1};
-//    //std::vector<int> neighbours = {};
-//    if (ind > src.cols)
-//    {
-//        neighbours.push_back(ind-src.cols-1);
-//        neighbours.push_back(ind-src.cols);
-//        neighbours.push_back(ind-src.cols+1);
-//    }
-//    if (ind < length - src.cols)
-//    {
-//        neighbours.push_back(ind+src.cols-1);
-//        neighbours.push_back(ind+src.cols);
-//        neighbours.push_back(ind+src.cols+1);
-//    }
-//
-//    for (int neighbour : neighbours)
-//    {
-//        if (src.data[neighbour] == 0)
-//            counter += 1;
-//    }
-//
-//    return counter > 6;
-//}
 
 Mat make_it_pop(Mat* src_image)
 {
@@ -211,14 +186,23 @@ std::vector<Mat> make_patterns(std::vector<Mat> tones)
     std::vector<Mat> patterns = {};
     patterns.push_back(tones[0]);
 
-    Square pattern_gen = Square(3, 2);
-    patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+    Circle pattern = Circle(3, 1);
+    patterns.push_back(pattern.get_pattern(&tones[0]));
 
-    pattern_gen.set_space(1);
-    patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+    pattern.ray_= 2;
+    patterns.push_back(pattern.get_pattern(&tones[0]));
 
-    pattern_gen.set_density(8);
-    patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+    pattern.space_ = 2;
+    patterns.push_back(pattern.get_pattern(&tones[0]));
+
+    //Square pattern_gen = Square(3, 2);
+    //patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+
+    //pattern_gen.set_space(1);
+    //patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+
+    //pattern_gen.set_density(8);
+    //patterns.push_back(pattern_gen.get_pattern(&tones[0]));
 
     patterns.push_back(tones[4]);
 
@@ -230,14 +214,23 @@ std::vector<Mat> make_patterns_inverted(std::vector<Mat> tones)
     std::vector<Mat> patterns = {};
     patterns.push_back(tones[0]);
 
-    Square pattern_gen = Square(8, 1);
-    patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+    Circle pattern = Circle(3, 1);
+    patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
 
-    pattern_gen.set_density(3);
-    patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+    pattern.ray_= 2;
+    patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
 
-    pattern_gen.set_space(2);
-    patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+    pattern.space_ = 2;
+    patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
+
+    //Square pattern_gen = Square(8, 1);
+    //patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+
+    //pattern_gen.set_density(3);
+    //patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+
+    //pattern_gen.set_space(2);
+    //patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
 
     patterns.push_back(tones[4]);
 
@@ -288,16 +281,18 @@ Mat make_halftone_image(std::vector<Mat> tones)
 
     return res;
 }
+
 Mat add_lines(Mat* src_image)
 {
     Mat posterized = posterization(src_image);
     std::vector<Mat> tones = separate_tones(&posterized);
     Mat res = make_halftone_image(tones);
+    //Mat res = posterized;
 
     Mat canny = apply_canny_filter_doc(&posterized);
     //Mat canny = posterized;
     Mat laplace = apply_laplace_filter_doc(&canny);
-    //laplace = canny;
+    laplace = canny;
     laplace = closure(&laplace, 1);
     laplace = opening(&laplace, 1);
     //laplace = erosion(&laplace, 1);
