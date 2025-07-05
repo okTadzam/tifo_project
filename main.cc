@@ -74,8 +74,8 @@ int main(int argc, char *argv[])
         //image = opening(&image, 1);
 
         //image = make_halftone_image(tones);
-        Circle circle = Circle(3, 1);
-        int length = circle.space_*2 + circle.ray_*2;
+        Circle circle = Circle(4, 1);
+        int length = circle.space_*2 + circle.ray_*2 + 1;
         std::vector<int> circle_pat = circle.get_tones();
         std::cout << "{\n";
         for (int y = 0; y < length; y++)
@@ -92,6 +92,7 @@ int main(int argc, char *argv[])
 
 
         image = add_lines(&image);
+        image = circle.get_pattern(&image);
 
         //imshow("Display window", image);
         //int k = waitKey(0); // Wait for a keystroke in the window
