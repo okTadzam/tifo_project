@@ -1,5 +1,8 @@
 #include "pattern_circle.hh"
 
+#include <iostream>
+#include <cmath>
+
 // Midpoint circle algorithm
 Mat Circle::get_pattern(Mat* src_image) const
 {
@@ -14,8 +17,6 @@ Mat Circle::get_pattern(Mat* src_image) const
         {
             int pattern_x = x % tones_length;
             int pattern_y = y % tones_length;
-            pattern_x = pattern_x;
-            pattern_y = pattern_y;
 
             halftone.data[src_image->cols * y + x] = pattern[tones_length * pattern_y + pattern_x];
         }
@@ -40,8 +41,23 @@ std::vector<int> Circle::get_tones() const
     int P = 1 - ray_;
 
     auto draw_horizontal_line = [&](int x_start, int x_end, int y) {
+        int border_thickness = std::floor(ray_ * 0.30) + 1;
+        if (border_thickness < 1)
+            border_thickness = 1;
+        float dist;
+        float blend;
+        int value;
+        int dx;
+        int dy;
         for (int x = x_start; x < x_end; x++)
-            halftone[x + y * length] = 0;
+        {
+            dx = x - center;
+            dy = y - center;
+            dist = std::sqrt(dx * dx + dy * dy);
+            blend = (dist - (ray_ - border_thickness)) / border_thickness;
+            value = dist <= ray_ - border_thickness ? 0 : std::min(255,static_cast<int>(blend * 255));
+            halftone[x + y * length] = value;
+        }
     };
 
     while (x >= y)

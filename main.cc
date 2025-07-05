@@ -74,20 +74,21 @@ int main(int argc, char *argv[])
         //image = opening(&image, 1);
 
         //image = make_halftone_image(tones);
-        Circle circle = Circle(4, 1);
-        int length = circle.space_*2 + circle.ray_*2 + 1;
+        Circle circle = Circle(3, 0);
+        //int length = circle.space_*2 + circle.ray_*2 + 1;
         std::vector<int> circle_pat = circle.get_tones();
-        std::cout << "{\n";
-        for (int y = 0; y < length; y++)
-        {
-            std::cout << "    ";
-            for (int x = 0; x < length; x++)
-            {
-                std::cout << circle_pat[x + y*length] << ", ";
-            }
-            std::cout << "\n";
-        }
-        std::cout << "}\n";
+
+        //std::cout << "{\n";
+        //for (int y = 0; y < length; y++)
+        //{
+        //    std::cout << "    ";
+        //    for (int x = 0; x < length; x++)
+        //    {
+        //        std::cout << circle_pat[x + y*length] << ", ";
+        //    }
+        //    std::cout << "\n";
+        //}
+        //std::cout << "}\n";
 
 
 
