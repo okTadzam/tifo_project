@@ -16,4 +16,5 @@ target_sources(${BINARY_NAME} PUBLIC
         pattern_circle.cpp
         pattern_line_horizontal.cpp
         pattern_cross_hv.cpp
+        pattern_cross_diag.cpp
         pattern_line_vertical.cpp)

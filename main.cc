@@ -6,6 +6,7 @@
 #include "src/opening.hh"
 #include "src/pattern_circle.hh"
 #include "src/pattern_square.hh"
+#include "src/pattern_cross_diag.hh"
 #include "src/pattern_cross_hv.hh"
 #include "src/pattern_line_vertical.hh"
 #include "src/pattern_line_horizontal.hh"
@@ -100,8 +101,11 @@ int main(int argc, char *argv[])
         //HorizontalLine horizontalLine = HorizontalLine(1, 1);
         //image = horizontalLine.get_pattern(&image);
 
-        CrossHV crossHv = CrossHV(1, 1);
-        image = crossHv.get_pattern(&image);
+        //CrossHV crossHv = CrossHV(1, 1);
+        //image = crossHv.get_pattern(&image);
+
+        CrossDiag crossDiag = CrossDiag(1, 5);
+        image = crossDiag.get_pattern_inverted(&image);
 
         //image = add_lines(&image);
 
