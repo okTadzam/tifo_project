@@ -13,6 +13,7 @@
 #include "src/pattern_line_horizontal.hh"
 
 #include <iostream>
+#include <vector>
 #include <opencv4/opencv2/opencv.hpp>
 #include <opencv4/opencv2/highgui.hpp>
 
@@ -33,6 +34,9 @@ int main(int argc, char *argv[])
         // rgb24 = square_tones->get_tone(rgb24->sx, rgb24->sy);
 
         Mat image = cv::imread(argv[1], IMREAD_GRAYSCALE);
+
+        image = histogram_egalisation(image);
+
         //Image = posterization(&image);
         //Std::vector<Mat> tones = separate_tones(&image);
         ////image = tones[2];

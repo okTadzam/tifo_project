@@ -25,3 +25,5 @@ Mat add_lines(Mat* src_image);
 Mat make_halftone_image(std::vector<Mat> tones);
 
 Mat apply_pattern(Mat src, Mat dst, Mat pattern, int length);
+
+Mat histogram_egalisation(Mat image);

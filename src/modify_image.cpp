@@ -186,13 +186,13 @@ std::vector<Mat> make_patterns(std::vector<Mat> tones)
     std::vector<Mat> patterns = {};
     patterns.push_back(tones[0]);
 
-    Circle pattern = Circle(3, 1);
-    patterns.push_back(pattern.get_pattern(&tones[0]));
+    Circle pattern = Circle(1, 1);
+    patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
 
     pattern.ray_= 2;
     patterns.push_back(pattern.get_pattern(&tones[0]));
 
-    pattern.space_ = 2;
+    pattern.ray_ = 1;
     patterns.push_back(pattern.get_pattern(&tones[0]));
 
     //Square pattern_gen = Square(3, 2);
@@ -214,12 +214,14 @@ std::vector<Mat> make_patterns_inverted(std::vector<Mat> tones)
     std::vector<Mat> patterns = {};
     patterns.push_back(tones[0]);
 
-    Circle pattern = Circle(3, 1);
-    patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
+    Circle pattern = Circle(1, 2);
+    patterns.push_back(pattern.get_pattern(&tones[0]));
 
     pattern.ray_= 2;
+    pattern.space_ = 1;
     patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
 
+    pattern.ray_ = 1;
     pattern.space_ = 2;
     patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
 
@@ -308,4 +310,30 @@ Mat add_lines(Mat* src_image)
 
 
     return res;
+}
+
+Mat histogram_egalisation(Mat image)
+{
+    Mat bgr;
+    cvtColor(image, bgr, COLOR_GRAY2BGR);
+    Mat lab;
+    cvtColor(bgr, lab, COLOR_BGR2Lab);
+
+    std::vector<Mat> lab_planes(3);
+    split(lab, lab_planes);
+
+    Ptr<CLAHE> clahe = createCLAHE();
+    clahe->setClipLimit(4);
+    Mat dst;
+    clahe->apply(lab_planes[0], dst);
+
+    dst.copyTo(lab_planes[0]);
+    merge(lab_planes, lab);
+
+    Mat bgr_clahe;
+    cvtColor(lab, bgr_clahe, COLOR_Lab2BGR);
+    Mat gray_clahe;
+    cvtColor(bgr_clahe, gray_clahe, COLOR_BGR2GRAY);
+
+    return gray_clahe;
 }
