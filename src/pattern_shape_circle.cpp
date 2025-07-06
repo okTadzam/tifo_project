@@ -1,4 +1,4 @@
-#include "pattern_circle.hh"
+#include "pattern_shape_circle.hh"
 
 #include <iostream>
 #include <cmath>

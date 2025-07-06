@@ -4,8 +4,9 @@
 #include  "src/image_io.hh"
 #include "src/modify_image.hh"
 #include "src/opening.hh"
-#include "src/pattern_circle.hh"
-#include "src/pattern_square.hh"
+#include "src/pattern_shape_circle.hh"
+#include "src/pattern_shape_square.hh"
+#include "src/pattern_square_old.hh"
 #include "src/pattern_cross_diag.hh"
 #include "src/pattern_cross_hv.hh"
 #include "src/pattern_line_vertical.hh"
@@ -28,7 +29,7 @@ int main(int argc, char *argv[])
         // std::vector<tifo::rgb24_image*> tones = separate_tones(rgb24);
         //rgb24 = tones[0];
 
-        // Square *square_tones = new Square(8, 1);
+        // Square_old *square_tones = new Square_old(8, 1);
         // rgb24 = square_tones->get_tone(rgb24->sx, rgb24->sy);
 
         Mat image = cv::imread(argv[1], IMREAD_GRAYSCALE);
@@ -39,7 +40,7 @@ int main(int argc, char *argv[])
 
         //image = make_halftone_image(tones);
 
-        //Square *square_tones = new Square(5, 2);
+        //Square_old *square_tones = new Square_old(5, 2);
         ////image = square_tones->get_pattern(&image);
         //Mat pattern = square_tones->get_pattern(&image);
 
@@ -104,10 +105,13 @@ int main(int argc, char *argv[])
         //CrossHV crossHv = CrossHV(1, 1);
         //image = crossHv.get_pattern(&image);
 
-        CrossDiag crossDiag = CrossDiag(1, 5);
-        image = crossDiag.get_pattern_inverted(&image);
+        //CrossDiag crossDiag = CrossDiag(1, 5);
+        //image = crossDiag.get_pattern_inverted(&image);
 
-        //image = add_lines(&image);
+        //Square square = Square(4, 10);
+        //image = square.get_pattern(&image);
+
+        image = add_lines(&image);
 
         //imshow("Display window", image);
         //int k = waitKey(0); // Wait for a keystroke in the window

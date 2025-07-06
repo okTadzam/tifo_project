@@ -2,8 +2,8 @@
 #include "filter_laplace_from_opencv_doc.hh"
 #include "modify_image.hh"
 #include "opening.hh"
-#include "pattern_circle.hh"
-#include "pattern_square.hh"
+#include "pattern_shape_circle.hh"
+#include "pattern_square_old.hh"
 
 #include <vector>
 #include <iostream>

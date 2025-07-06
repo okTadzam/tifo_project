@@ -1,28 +1,28 @@
-#include "pattern_square.hh"
+#include "pattern_square_old.hh"
 
 #include <iostream>
 
-int Square::get_density()
+int Square_old::get_density()
 {
     return density_;
 }
 
-int Square::get_space()
+int Square_old::get_space()
 {
     return space_;
 }
 
-void Square::set_density(int density)
+void Square_old::set_density(int density)
 {
     density_ = density;
 }
 
-void Square::set_space(int space)
+void Square_old::set_space(int space)
 {
     space_ = space;
 }
 
-std::vector<int> Square::get_tones()
+std::vector<int> Square_old::get_tones()
 {
     std::vector<int> tones = {};
 
@@ -48,7 +48,7 @@ std::vector<int> Square::get_tones()
 
 }
 
-std::vector<int> Square::get_tones_inverted()
+std::vector<int> Square_old::get_tones_inverted()
 {
     std::vector<int> tones = {};
 
@@ -74,7 +74,7 @@ std::vector<int> Square::get_tones_inverted()
 
 }
 
-tifo::rgb24_image *Square::get_tone(int width, int height)
+tifo::rgb24_image *Square_old::get_tone(int width, int height)
 {
     tifo::rgb24_image *tone = new tifo::rgb24_image(width, height);
 
@@ -101,7 +101,7 @@ tifo::rgb24_image *Square::get_tone(int width, int height)
 
 }
 
-Mat Square::get_pattern(Mat* rgb_image)
+Mat Square_old::get_pattern(Mat* rgb_image)
 {
     Mat halftone = Mat::zeros(rgb_image->size(), rgb_image->type());
 
@@ -123,7 +123,7 @@ Mat Square::get_pattern(Mat* rgb_image)
 
     return halftone;
 }
-Mat Square::get_pattern_inverted(Mat* rgb_image)
+Mat Square_old::get_pattern_inverted(Mat* rgb_image)
 {
     Mat halftone = Mat::zeros(rgb_image->size(), rgb_image->type());
 

@@ -7,10 +7,10 @@
 
 using namespace cv;
 
-class Square
+class Square_old
 {
 public:
-    Square(int density, int space)
+    Square_old(int density, int space)
         : density_(density)
         , space_(space)
     {}
