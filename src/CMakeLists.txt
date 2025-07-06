@@ -14,4 +14,6 @@ target_sources(${BINARY_NAME} PUBLIC
         filter_laplace_from_opencv_doc.cpp
         opening.cpp
         pattern_circle.cpp
+        pattern_line_horizontal.cpp
+        pattern_cross_hv.cpp
         pattern_line_vertical.cpp)

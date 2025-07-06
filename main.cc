@@ -6,7 +6,9 @@
 #include "src/opening.hh"
 #include "src/pattern_circle.hh"
 #include "src/pattern_square.hh"
+#include "src/pattern_cross_hv.hh"
 #include "src/pattern_line_vertical.hh"
+#include "src/pattern_line_horizontal.hh"
 
 #include <iostream>
 #include <opencv4/opencv2/opencv.hpp>
@@ -92,8 +94,14 @@ int main(int argc, char *argv[])
         //std::cout << "}\n";
         //image = circle.get_pattern_inverted(&image);
 
-        VerticalLine verticalLine = VerticalLine(3, 5);
-        image = verticalLine.get_pattern(&image);
+        //VerticalLine verticalLine = VerticalLine(3, 5);
+        //image = verticalLine.get_pattern(&image);
+
+        //HorizontalLine horizontalLine = HorizontalLine(1, 1);
+        //image = horizontalLine.get_pattern(&image);
+
+        CrossHV crossHv = CrossHV(1, 1);
+        image = crossHv.get_pattern(&image);
 
         //image = add_lines(&image);
 
