@@ -3,7 +3,11 @@
 #include "modify_image.hh"
 #include "opening.hh"
 #include "pattern_shape_circle.hh"
+#include "pattern_shape_square.hh"
+#include "pattern_cross_diag.hh"
 #include "pattern_square_old.hh"
+#include "pattern_line_vertical.hh"
+#include "pattern_line_horizontal.hh"
 
 #include <vector>
 #include <iostream>
@@ -186,25 +190,23 @@ std::vector<Mat> make_patterns(std::vector<Mat> tones)
     std::vector<Mat> patterns = {};
     patterns.push_back(tones[0]);
 
-    Circle pattern = Circle(1, 1);
-    patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
+    //Circle pattern = Circle(1, 1);
+    //patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
 
-    pattern.ray_= 2;
-    patterns.push_back(pattern.get_pattern(&tones[0]));
+    //pattern.ray_= 2;
+    //patterns.push_back(pattern.get_pattern(&tones[0]));
 
-    pattern.ray_ = 1;
-    patterns.push_back(pattern.get_pattern(&tones[0]));
+    //pattern.ray_ = 1;
+    //patterns.push_back(pattern.get_pattern(&tones[0]));
 
-    //Square pattern_gen = Square(3, 2);
-    //patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+    //Square pattern = Square(3, 2);
+    //patterns.push_back(pattern.get_pattern(&tones[0]));
 
-    //pattern_gen.set_space(1);
-    //patterns.push_back(pattern_gen.get_pattern(&tones[0]));
+    //pattern.set_space(1);
+    //patterns.push_back(pattern.get_pattern(&tones[0]));
 
-    //pattern_gen.set_density(8);
-    //patterns.push_back(pattern_gen.get_pattern(&tones[0]));
-
-    patterns.push_back(tones[4]);
+    //pattern.set_density(8);
+    //patterns.push_back(pattern.get_pattern(&tones[0]));
 
     return patterns;
 }
@@ -225,14 +227,37 @@ std::vector<Mat> make_patterns_inverted(std::vector<Mat> tones)
     pattern.space_ = 2;
     patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
 
-    //Square pattern_gen = Square(8, 1);
-    //patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+    //Square pattern = Square(8, 1);
+    //patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
 
-    //pattern_gen.set_density(3);
-    //patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+    //pattern.set_density(3);
+    //patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
 
-    //pattern_gen.set_space(2);
-    //patterns.push_back(pattern_gen.get_pattern_inverted(&tones[0]));
+    //pattern.set_space(2);
+    //patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
+
+    //CrossDiag pattern = CrossDiag(3, 5);
+    //patterns.push_back(pattern.get_pattern(&tones[0]));
+
+    //pattern.thickness_ = 2;
+    //pattern.space_ = 3;
+    //patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
+
+    //pattern.thickness_ = 3;
+    //pattern.space_ = 5;
+    //patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
+
+    //HorizontalLine pattern = HorizontalLine(3, 5);
+    //VerticalLine pattern = VerticalLine(3, 5);
+    //patterns.push_back(pattern.get_pattern(&tones[0]));
+
+    //pattern.thickness_ = 2;
+    //pattern.space_ = 3;
+    //patterns.push_back(pattern.get_pattern_inverted(&tones[0]));
+
+    //pattern.thickness_ = 3;
+    //pattern.space_ = 4;
+    //patterns.push_back(pattern.get_pattern(&tones[0]));
 
     patterns.push_back(tones[4]);
 
@@ -289,22 +314,18 @@ Mat add_lines(Mat* src_image)
     Mat posterized = posterization(src_image);
     std::vector<Mat> tones = separate_tones(&posterized);
     Mat res = make_halftone_image(tones);
-    //Mat res = posterized;
 
     Mat canny = apply_canny_filter_doc(&posterized);
-    //Mat canny = posterized;
     Mat laplace = apply_laplace_filter_doc(&canny);
     laplace = canny;
-    laplace = closure(&laplace, 1);
-    laplace = opening(&laplace, 1);
-    //laplace = erosion(&laplace, 1);
-    //laplace = make_it_pop(&laplace);
+    //laplace = closure(&laplace, 1);
+    //laplace = opening(&laplace, 2);
     laplace = invert(&laplace);
 
     int length = src_image->rows * src_image->cols * src_image->channels();
     for (int i = 0; i < length; i++)
     {
-        if (laplace.data[i] < 5)
+        if (laplace.data[i] < 10)
             res.data[i] = 0;
     }
 
