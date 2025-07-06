@@ -10,6 +10,6 @@ cmake --build build
 #./build/main images/foret.jpg
 #./build/main images/foret2.jpg
 #./build/main images/toit.jpg
-#./build/main images/prairie.jpg
+./build/main images/prairie.jpg
 
 feh output.*
